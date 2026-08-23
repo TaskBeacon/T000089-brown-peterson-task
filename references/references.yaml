@@ -1,0 +1,59 @@
+task_id: T000089-brown-peterson-task
+generated_at: '2026-08-23T08:10:06Z'
+selection_policy: literature_first_public_full_text
+citation_threshold: 100
+papers:
+- id: W2088974767
+  title: Short-term retention of individual verbal items
+  authors:
+  - Lloyd R. Peterson
+  - Margaret Jean Peterson
+  year: 1959
+  journal: Journal of Experimental Psychology
+  doi_or_url: https://doi.org/10.1037/h0049234
+  citation_count: 2934
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - primary_task_workflow
+  - timing_parameters
+  - condition_balance
+  - response_scoring
+  parameter_bindings: {}
+  notes: Primary protocol source; public university-hosted full text reviewed. The
+    publisher record is not formally OA.
+- id: W1998654733
+  title: Some Tests of the Decay Theory of Immediate Memory
+  authors:
+  - John Brown
+  year: 1958
+  journal: Quarterly Journal of Experimental Psychology
+  doi_or_url: https://doi.org/10.1080/17470215808416249
+  citation_count: 1453
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - paradigm_rationale
+  - stimulus_structure
+  - scoring
+  parameter_bindings: {}
+  notes: Foundational protocol source; public full-text copy reviewed. The publisher
+    record is not formally OA.
+- id: W1964939062
+  title: Evidence against decay in verbal working memory
+  authors:
+  - Klaus Oberauer
+  - Stephan Lewandowsky
+  year: 2013
+  journal: 'Journal of Experimental Psychology: General'
+  doi_or_url: https://doi.org/10.1037/a0029588
+  citation_count: 105
+  is_high_impact: true
+  open_access: true
+  used_for:
+  - modern_theoretical_context
+  - distractor_design
+  - interpretation_limits
+  parameter_bindings: {}
+  notes: High-impact supporting source; author-hosted public full text reviewed. The
+    publisher record is not formally OA.
