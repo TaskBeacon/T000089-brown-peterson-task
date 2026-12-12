@@ -148,8 +148,11 @@ sim:
   session_id: sub-sim089_task-brown-peterson_seed89090_sampler
   log_path: outputs/sim_sampler/sub-sim089_task-brown-peterson_seed89090_sampler_sim_events.jsonl
   policy: warn
+  enable_scaling: true
+  timing_scale: 0.05
+  min_frames: 3
   default_rt_s: 0.10
   clamp_rt: false
   responder:
     type: responders.task_sampler:TaskSamplerResponder
-    kwargs: {exact_recall_rate: 0.70, timeout_rate: 0.08, rt_mean_s: 0.35}
+    kwargs: {exact_recall_rate: 0.70, timeout_rate: 0.08, rt_mean_s: 0.04}

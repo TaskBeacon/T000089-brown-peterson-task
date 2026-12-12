@@ -54,7 +54,7 @@ def run(options: TaskRunOptions) -> None:
 
     with scope:
         if options.mode == "qa":
-            subject = {"subject_id": "qa089"}
+            subject = {"subject_id": "qa"}
         elif options.mode == "sim":
             subject = {"subject_id": str(context.session.participant_id or "sim089")}
         else:
@@ -62,13 +62,14 @@ def run(options: TaskRunOptions) -> None:
 
         settings = TaskSettings.from_dict(config["task_config"])
         settings.add_subinfo(subject)
+        settings.run_mode = options.mode
         if output_dir is not None:
             settings.save_path = str(output_dir)
-        if options.mode == "qa" and output_dir is not None:
+        if output_dir is not None:
             output_dir.mkdir(parents=True, exist_ok=True)
-            settings.res_file = str(output_dir / "qa_trace.csv")
-            settings.log_file = str(output_dir / "qa_psychopy.log")
-            settings.json_file = str(output_dir / "qa_settings.json")
+            settings.res_file = str(output_dir / f"{options.mode}_trace.csv")
+            settings.log_file = str(output_dir / f"{options.mode}_psychopy.log")
+            settings.json_file = str(output_dir / f"{options.mode}_settings.json")
 
         settings.triggers = config["trigger_config"]
         triggers = (
@@ -108,7 +109,7 @@ def run(options: TaskRunOptions) -> None:
                     stim_bank=bank,
                     trigger_runtime=triggers,
                     block_id="practice",
-                    block_idx=0,
+                    block_idx=-1,
                 )
             )
         )

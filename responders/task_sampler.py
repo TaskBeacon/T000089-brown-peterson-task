@@ -20,10 +20,10 @@ class ScriptedResponder:
         keys = [str(value) for value in observation.valid_keys]
         if not keys:
             return Action(key=None, rt_s=None)
-        if observation.phase == "recall":
+        if observation.task_factors.get("stage", observation.phase) == "recall":
             target = str(observation.task_factors.get("correct_key", ""))
             if target in keys:
-                return Action(key=target, rt_s=0.18)
+                return Action(key=target, rt_s=0.04)
         return Action(key="space" if "space" in keys else keys[0], rt_s=0.10)
 
 
@@ -52,7 +52,7 @@ class TaskSamplerResponder:
         keys = [str(value) for value in observation.valid_keys]
         if not keys:
             return Action(key=None, rt_s=None)
-        if observation.phase != "recall":
+        if observation.task_factors.get("stage", observation.phase) != "recall":
             return Action(key="space" if "space" in keys else keys[0], rt_s=0.10)
 
         trial_id = str(observation.trial_id)

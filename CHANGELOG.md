@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased · 2026-12-13
+
+- The two practice rows and 48 scored rows retain separate identities. Partial recall contributes position credit. The shared 15 s recall budget includes all three responses. Latency sums the recorded responses only and remains missing when no letter was entered. The metronome is a single 18 s asset stopped at the end of each distractor.
+
 All notable development changes for T000089-brown-peterson-task are documented here.
 
 ## [v0.1.0] - 2026-08-23

@@ -52,6 +52,9 @@ def run_trial(
     make_unit = partial(StimUnit, win=win, kb=kb, runtime=trigger_runtime)
     data: dict[str, Any] = {
         "trial_id": trial_id,
+        "subject_id": settings.subject_id,
+        "run_mode": settings.run_mode,
+        "phase": "recall",
         "block_id": block_name,
         "block_idx": int(block_idx or 0),
         "condition": spec.condition_id,
@@ -80,9 +83,10 @@ def run_trial(
         onset_trigger=settings.triggers.get(f"encoding_{spec.retention_s}s"),
     ).to_dict(data)
 
+    metronome = stim_bank.get("metronome_ticks")
     distractor = make_unit(unit_label="distractor").add_stim(
         stim_bank.get("counting_fixation"),
-        stim_bank.get("metronome_ticks"),
+        metronome,
     )
     _set_context(
         distractor,
@@ -99,15 +103,18 @@ def run_trial(
         onset_trigger=settings.triggers.get(f"distractor_{spec.retention_s}s"),
     ).to_dict(data)
 
+    # StimUnit.show starts audio on flip but does not stop a longer clip.
+    metronome.stop()
+
     recall_keys = [str(key) for key in settings.recall_keys]
     recalled: list[str] = []
     position_correct: list[bool] = []
-    response_rts: list[float] = []
+    response_rts: list[float | None] = []
     recall_timeout = False
     recall_window = float(settings.recall_window)
 
     for position, target_letter in enumerate(spec.trigram, start=1):
-        remaining = recall_window - sum(response_rts)
+        remaining = recall_window - sum(v for v in response_rts if v is not None)
         if remaining <= 0:
             recall_timeout = True
             break
@@ -147,7 +154,7 @@ def run_trial(
         letter = str(response).upper()
         recalled.append(letter)
         position_correct.append(letter == target_letter)
-        response_rts.append(float(rt) if isinstance(rt, (int, float)) else 0.0)
+        response_rts.append(float(rt) if isinstance(rt, (int, float)) else None)
 
     while len(position_correct) < 3:
         position_correct.append(False)
@@ -158,7 +165,7 @@ def run_trial(
         recalled_trigram=response_text,
         response_letters=list(recalled),
         response_rts=list(response_rts),
-        recall_latency_s=sum(response_rts) if response_rts else None,
+        recall_latency_s=sum(response_rts) if response_rts and None not in response_rts else None,
         position_1_correct=position_correct[0],
         position_2_correct=position_correct[1],
         position_3_correct=position_correct[2],

@@ -148,8 +148,11 @@ sim:
   session_id: sub-sim089_task-brown-peterson_seed89089
   log_path: outputs/sim/sub-sim089_task-brown-peterson_seed89089_sim_events.jsonl
   policy: warn
+  enable_scaling: true
+  timing_scale: 0.05
+  min_frames: 3
   default_rt_s: 0.10
   clamp_rt: false
   responder:
     type: scripted
-    kwargs: {}
+    kwargs: {key: b, rt_s: 0.04}

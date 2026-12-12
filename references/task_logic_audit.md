@@ -150,3 +150,7 @@ Participant-facing text source:
 
 - Participant-facing labels/instructions/options are config-defined.
 - `src/run_trial.py` will only orchestrate phases and format scheduled item values.
+
+### Reproducibility update
+
+The two practice rows and 48 scored rows retain separate identities. Partial recall contributes position credit. The shared 15 s recall budget includes all three responses. Latency sums the recorded responses only and remains missing when no letter was entered. The metronome is a single 18 s asset stopped at the end of each distractor.
